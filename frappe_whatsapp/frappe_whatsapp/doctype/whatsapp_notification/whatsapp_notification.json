@@ -23,6 +23,7 @@
   "date_changed",
   "column_break_3",
   "disabled",
+  "channel",
   "template",
   "whatsapp_instance",
   "code",
@@ -170,6 +171,15 @@
    "label": "Template",
    "options": "WhatsApp Templates",
    "reqd": 1
+  },
+  {
+   "description": "Sending channel for this notification. Leave empty to use the Default Channel in WhatsApp Settings.",
+   "fieldname": "channel",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Channel",
+   "options": "\nMeta\nEvolution"
   },
   {
    "description": "Python expression that must be true to send. See the Help section below for ready-to-use examples (click an example to insert it).",

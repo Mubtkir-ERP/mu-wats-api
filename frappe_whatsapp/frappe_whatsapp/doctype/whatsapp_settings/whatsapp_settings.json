@@ -63,39 +63,34 @@
    "fieldtype": "Link",
    "label": "Default Server",
    "options": "Evolution Server",
-   "description": "Mubtkir API server used by default when creating new WhatsApp instances.",
-   "depends_on": "eval:doc.default_channel=='Evolution'"
+   "description": "Mubtkir API server used by default when creating new WhatsApp instances."
   },
   {
+   "collapsible": 1,
    "fieldname": "meta_section",
    "fieldtype": "Section Break",
-   "label": "Meta Cloud API Settings",
-   "depends_on": "eval:doc.default_channel=='Meta'"
+   "label": "Meta Cloud API Settings"
   },
   {
    "fieldname": "token",
    "fieldtype": "Password",
    "label": "Token",
-   "length": 250,
-   "depends_on": "eval:doc.default_channel=='Meta'"
+   "length": 250
   },
   {
    "fieldname": "url",
    "fieldtype": "Data",
-   "label": "URL",
-   "depends_on": "eval:doc.default_channel=='Meta'"
+   "label": "URL"
   },
   {
    "fieldname": "phone_id",
    "fieldtype": "Data",
-   "label": "Phone ID",
-   "depends_on": "eval:doc.default_channel=='Meta'"
+   "label": "Phone ID"
   },
   {
    "fieldname": "app_id",
    "fieldtype": "Data",
-   "label": "App ID",
-   "depends_on": "eval:doc.default_channel=='Meta'"
+   "label": "App ID"
   },
   {
    "fieldname": "column_break_main",
@@ -110,20 +105,17 @@
   {
    "fieldname": "webhook_verify_token",
    "fieldtype": "Data",
-   "label": "Webhook Verify Token",
-   "depends_on": "eval:doc.default_channel=='Meta'"
+   "label": "Webhook Verify Token"
   },
   {
    "fieldname": "version",
    "fieldtype": "Data",
-   "label": "Version",
-   "depends_on": "eval:doc.default_channel=='Meta'"
+   "label": "Version"
   },
   {
    "fieldname": "business_id",
    "fieldtype": "Data",
-   "label": "Business ID",
-   "depends_on": "eval:doc.default_channel=='Meta'"
+   "label": "Business ID"
   },
   {
    "fieldname": "evolution_section",

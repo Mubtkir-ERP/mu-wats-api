@@ -12,7 +12,7 @@ from frappe.model.document import Document
 from frappe.model.naming import make_autoname
 from frappe.utils import cint, get_datetime, now_datetime
 
-from frappe_whatsapp.utils.messaging import ensure_enabled, get_default_channel, normalize_number
+from frappe_whatsapp.utils.messaging import ensure_enabled, normalize_number, resolve_channel
 
 
 def process_spintax(text):
@@ -359,7 +359,7 @@ class BulkWhatsAppMessage(Document):
     def send_messages(self, retry_failed_only=False):
         """Worker-side campaign processor with anti-ban batching and cooling."""
         ensure_enabled()
-        self._channel = get_default_channel()
+        self._channel = resolve_channel(self.get("channel"))
         self._sender_instance = None
         self._sender_base = None
         self._sender_key = None

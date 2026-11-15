@@ -337,9 +337,9 @@ class WhatsAppNotification(Document):
         force_channel=None,
     ):
         """Create one WhatsApp Message and let its central router send it."""
-        from frappe_whatsapp.utils.messaging import get_default_channel, normalize_number
+        from frappe_whatsapp.utils.messaging import normalize_number, resolve_channel
 
-        channel = force_channel or get_default_channel()
+        channel = force_channel or resolve_channel(self.get("channel"))
         phone_number = normalize_number(phone_number)
         if not phone_number:
             # Best-effort: never abort the host document over a missing number.

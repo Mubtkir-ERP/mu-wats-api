@@ -127,7 +127,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Reports",
-   "link_count": 1,
+   "link_count": 7,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -139,6 +139,72 @@
    "link_count": 0,
    "link_to": "WhatsApp Scheduled Report",
    "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "WhatsApp Delivery Summary",
+   "link_count": 0,
+   "link_to": "WhatsApp Delivery Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Failed WhatsApp Messages",
+   "link_count": 0,
+   "link_to": "Failed WhatsApp Messages",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "WhatsApp Instance Health",
+   "link_count": 0,
+   "link_to": "WhatsApp Instance Health",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "WhatsApp Notification Audit",
+   "link_count": 0,
+   "link_to": "WhatsApp Notification Audit",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "WhatsApp Inbound Engagement",
+   "link_count": 0,
+   "link_to": "WhatsApp Inbound Engagement",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Bulk WhatsApp Status",
+   "link_count": 0,
+   "link_to": "Bulk WhatsApp Status",
+   "link_type": "Report",
    "onboard": 0,
    "type": "Link"
   },

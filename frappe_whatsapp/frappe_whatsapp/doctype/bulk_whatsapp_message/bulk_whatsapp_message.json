@@ -7,6 +7,7 @@
  "engine": "InnoDB",
  "field_order": [
   "title",
+  "channel",
   "from_number",
   "sender_number",
   "section_timing",
@@ -55,6 +56,14 @@
    "reqd": 1
   },
   {
+   "description": "Sending channel for this campaign. Leave empty to use the Default Channel in WhatsApp Settings.",
+   "fieldname": "channel",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Channel",
+   "options": "\nMeta\nEvolution"
+  },
+  {
    "fieldname": "from_number",
    "fieldtype": "Data",
    "hidden": 1,
@@ -62,6 +71,7 @@
    "label": "From WhatsApp Number"
   },
   {
+   "depends_on": "eval:doc.channel!='Meta'",
    "description": "The connected WhatsApp instance used to send this campaign. Defaults to your own instance if left empty.",
    "fieldname": "sender_number",
    "fieldtype": "Link",

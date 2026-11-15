@@ -73,6 +73,7 @@ Building preview...,جاري بناء المعاينة...
 Bulk Send Result,نتيجة الإرسال الجماعي
 Bulk Template Item,عنصر قالب الإرسال الجماعي
 Bulk WhatsApp Message,رسائل واتساب جماعية
+Bulk WhatsApp Status,حالة الإرسال الجماعي للواتساب
 bulk_message_reference,مرجع الرسالة الجماعية
 Business ID,معرّف الأعمال
 button,زر
@@ -80,6 +81,7 @@ C,ج
 Campaign in cool-down. Next batch scheduled at: {0},الحملة في فترة توقف مؤقت بين الدفعات. موعد الدفعة القادمة: {0}
 Campaign is either not submitted or already completed.,الحملة إما غير معتمدة أو مكتملة بالفعل.
 Category,الفئة
+Channel,القناة
 Channel Routing,توجيه القنوات
 Chats,المحادثات
 Chats = numbers you have actually messaged with. Contacts = all saved contacts on the device.,المحادثات = الأرقام التي تواصلت معها فعلياً. جهات الاتصال = جميع جهات الاتصال المحفوظة في الجهاز.
@@ -142,6 +144,7 @@ Customer,عميل
 Daily,يومي
 Daily Long,يومي (طويل)
 Data fields,حقول البيانات
+Date,التاريخ
 Date (DD/MM/YYYY),تاريخ (يوم/شهر/سنة)
 Date (YYYY-MM-DD),تاريخ (سنة-شهر-يوم)
 Datetime,تاريخ ووقت
@@ -159,6 +162,7 @@ Default Channel must be Meta or Mubtkir API (Evolution).,يجب أن تكون ا
 "Default sending channel used by messages, notifications, bulk sends and scheduled reports.",قناة الإرسال الافتراضية المستخدمة في الرسائل والإشعارات والإرسال الجماعي والتقارير المجدولة.
 Default Server,الخادم الافتراضي
 Delivered,مُوصّلة
+Delivered / Sent,تم التسليم / الإرسال
 Delivered Messages,الرسائل المُوصّلة
 Description,الوصف
 Destination,الوجهة
@@ -185,6 +189,7 @@ Enabled,مُفعّل
 Engagement Status,حالة التفاعل
 Enter a recipient mobile number or select a party.,أدخل رقم جوال المستلم أو اختر جهة التعامل.
 Enter fields in the right sequence as per the template parameters.,أدخل الحقول بالترتيب الصحيح حسب متغيرات القالب.
+Error,الخطأ
 Event Frequency,تكرار الحدث
 Evolution,Mubtkir API
 Evolution Phone Settings,إعدادات هاتف Mubtkir API
@@ -196,10 +201,13 @@ Expand,توسيع
 Expired or invalid media link.,رابط الوسائط منتهي الصلاحية أو غير صالح.
 Export to Excel,تصدير إلى Excel
 Failed,فاشلة
+Failed (30d),الفاشل (30 يوم)
 Failed Messages,الرسائل الفاشلة
 Failed to send via Mubtkir API: {0},فشل الإرسال عبر Mubtkir API: {0}
 Failed to send WhatsApp message,فشل إرسال رسالة واتساب
 Failed to trigger notifications,فشل تشغيل الإشعارات
+Failed WhatsApp Messages,رسائل واتساب الفاشلة
+Failure Reason,سبب الفشل
 Fetch numbers from the instance using the filters below.,جلب الأرقام من النسخة باستخدام الفلاتر بالأسفل.
 Fetch templates from meta,جلب القوالب من Meta
 Field in Document,حقل في المستند
@@ -258,11 +266,13 @@ Import Limit,حد الاستيراد
 Import Recipients,استيراد المستلمين
 In Progress,قيد التنفيذ
 In sync. Connection status: {0},تمت المزامنة. حالة الاتصال: {0}
+Inbound Messages,الرسائل الواردة
 Inbound Msgs,الرسائل الواردة
 Incoming,واردة
 Increase Batch Size By,مقدار زيادة الدفعة بـ
 Increase Every (Batches),زيادة الدفعة كل (عدد دفعات)
 Individual,فردي
+Instance,النسخة
 Instance API Key,مفتاح API للنسخة
 Instance created successfully. You can now scan the QR code.,تم إنشاء النسخة بنجاح. يمكنك الآن مسح رمز QR.
 Instance Details,تفاصيل النسخة
@@ -296,6 +306,8 @@ Language,اللغة
 Language Code,رمز اللغة
 Last error,آخر خطأ
 Last Interaction,آخر تفاعل
+Last Message At,آخر رسالة في
+Last Message Preview,معاينة آخر رسالة
 Last Modified Date,تاريخ آخر تعديل
 Last outbound was delivered/read but no inbound reply after it.,آخر رسالة صادرة تم تسليمها/قراءتها ولكن لم يرد عليها العميل.
 Last Reminder Sent On,آخر تذكير أُرسل في
@@ -316,6 +328,7 @@ List Quality Score,مؤشر جودة القائمة
 Loading QR code...,جاري تحميل رمز QR...
 location,موقع
 Lock,قفل
+Log ID,رقم السجل
 Logs,السجلات
 Look Back (days),الرجوع للخلف (أيام)
 Make sure that Template variables are same as Recipient data fields,تأكد أن متغيرات القالب مطابقة لحقول بيانات المستلم
@@ -369,6 +382,7 @@ Mobile number with country code,رقم الجوال مع رمز الدولة
 Monday,الإثنين
 Monthly,شهري
 Monthly Long,شهري (طويل)
+Mubtkir API,Mubtkir API
 Mubtkir API / Instance Settings,إعدادات Mubtkir API / النسخ
 "Mubtkir API base URL, e.g. https://api.example.com. Visible to System Manager only.",الرابط الأساسي لـ Mubtkir API، مثال: https://api.example.com. مرئي لمدير النظام فقط.
 "Mubtkir API base URL, e.g. https://evo.example.com. Visible to System Manager only.",الرابط الأساسي لـ Mubtkir API، مثال: https://evo.example.com. مرئي لمدير النظام فقط.
@@ -598,11 +612,15 @@ Send to WhatsApp,إرسال للواتساب
 Send WhatsApp,إرسال واتساب
 Send WhatsApp Message,إرسال رسالة واتساب
 Sender Number,رقم المُرسِل
+Sending channel for this campaign. Leave empty to use the Default Channel in WhatsApp Settings.,قناة الإرسال لهذه الحملة. اتركها فارغة لاستخدام القناة الافتراضية في إعدادات واتساب.
+Sending channel for this notification. Leave empty to use the Default Channel in WhatsApp Settings.,قناة الإرسال لهذا الإشعار. اتركها فارغة لاستخدام القناة الافتراضية في إعدادات واتساب.
 Sending message {0} of {1} to {2},جاري إرسال الرسالة {0} من {1} إلى {2}
 Sending test message...,جاري إرسال رسالة الاختبار...
 Sending via the configured WhatsApp template...,جاري الإرسال عبر قالب واتساب المكوّن...
 Sending WhatsApp Messages,جاري إرسال رسائل واتساب
 Sent,مُرسَلة
+Sent (30d),المرسل (30 يوم)
+Sent / Queued,مرسل / قيد الانتظار
 Sent Count,عدد المُرسَل
 Sent Messages,الرسائل المرسلة
 Sent to,أُرسل إلى
@@ -628,6 +646,7 @@ Specific customer group,مجموعة عملاء محددة
 Status,الحالة
 Status Indicator,مؤشر الحالة
 Success,نجاح
+Success Rate (%),نسبة النجاح (%)
 Successfully Sent to,تم الإرسال بنجاح إلى
 Successfully sent to {0} via {1},تم الإرسال بنجاح إلى {0} عبر {1}
 Sunday,الأحد
@@ -679,12 +698,15 @@ Tier,الفئة
 Tier A: min inbound msgs,الفئة A: الحد الأدنى للرسائل الواردة
 Tier Summary,ملخص الفئات
 "Time to send. Used for Daily, Weekly, and Monthly schedules.",وقت الإرسال. يُستخدم للجداول اليومية والأسبوعية والشهرية.
+Timestamp,الوقت والتاريخ
 Timestamp of the last successful connection.,الطابع الزمني لآخر اتصال ناجح.
 Title,العنوان
 TO,إلى
+To,إلى
 To Date,إلى تاريخ
 Toggle Select All,تحديد / إلغاء تحديد الكل
 Token,الرمز
+Total,الإجمالي
 TRANSACTIONAL,معاملات
 Tuesday,الثلاثاء
 Turn on to send a pre-approved WhatsApp Template as the message. Turn off to send the plain Message Content above.,فعّله لإرسال قالب واتساب معتمد كرسالة. أوقفه لإرسال نص «محتوى الرسالة» أعلاه.
@@ -727,11 +749,14 @@ WhatsApp Connected,واتساب متصل
 WhatsApp connected successfully!,تم اتصال واتساب بنجاح!
 WhatsApp Connecting,واتساب يتصل
 WhatsApp Contact Puller,ساحب جهات اتصال واتساب
+WhatsApp Delivery Summary,ملخص تسليم رسائل واتساب
 WhatsApp delivery was not confirmed. Check WhatsApp Message logs.,لم يتم تأكيد تسليم رسالة واتساب. راجع سجلات رسائل واتساب.
 WhatsApp Disabled,واتساب معطّل
 WhatsApp Disconnected,واتساب منقطع
+WhatsApp Inbound Engagement,تفاعل الرسائل الواردة
 Whatsapp Instance,نسخة واتساب
 WhatsApp Instance,نسخة واتساب
+WhatsApp Instance Health,صحة نسخ وأرقام واتساب
 WhatsApp instance {0} has no Mubtkir API Server configured.,نسخة واتساب {0} لا يوجد خادم Mubtkir API محدد لها.
 WhatsApp instance {0} was not found.,لم يتم العثور على نسخة واتساب {0}.
 WhatsApp Management,إدارة واتساب
@@ -741,6 +766,7 @@ WhatsApp message sent,تم إرسال رسالة واتساب
 WhatsApp Message Sent Successfully,تم إرسال رسالة واتساب بنجاح
 WhatsApp message was not created.,لم يتم إنشاء رسالة واتساب.
 WhatsApp Notification,إشعار واتساب
+WhatsApp Notification Audit,سجل وتدقيق إشعارات واتساب
 WhatsApp Notification Log,سجل إشعارات واتساب
 WhatsApp Operation,عملية واتساب
 WhatsApp Pulled Number,رقم واتساب المسحوب
