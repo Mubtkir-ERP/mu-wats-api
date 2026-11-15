@@ -14,6 +14,7 @@ Add Row,إضافة صف
 Add Test Recipient,إضافة مستلم تجريبي
 "Add to an existing list, or leave blank and set a new list name below.",إضافة إلى قائمة موجودة، أو اتركها فارغة وحدد اسماً لقائمة جديدة بالأسفل.
 Add Whatsapp Instance,إضافة نسخة واتساب
+Added {0} numbers to list {1}.,تمت إضافة {0} رقم إلى القائمة {1}.
 After Cancel,بعد الإلغاء
 After Delete,بعد الحذف
 After Insert,بعد الإنشاء
@@ -22,8 +23,8 @@ After Save (Submitted Document),بعد الحفظ (مستند مرحّل)
 After Submit,بعد الترحيل
 All,الكل
 All recipients have valid numbers,جميع المستلمين لديهم أرقام صالحة
-All send paths will use Evolution by default. A message can still override the channel individually.,ستستخدم جميع مسارات الإرسال Evolution افتراضياً. ولا يزال بإمكان كل رسالة تجاوز القناة بشكل فردي.
 All send paths will use Meta Cloud API by default. A message can still override the channel individually.,ستستخدم جميع مسارات الإرسال Meta Cloud API افتراضياً. ولا يزال بإمكان كل رسالة تجاوز القناة بشكل فردي.
+All send paths will use Mubtkir API by default. A message can still override the channel individually.,ستستخدم جميع مسارات الإرسال Mubtkir API افتراضياً. ولا يزال بإمكان كل رسالة تجاوز القناة بشكل فردي.
 All {0} instance(s) are in sync.,جميع النسخ ({0}) متزامنة.
 Allow Auto Read Receipt,السماح بإيصال القراءة التلقائي
 Allowed functions:,الدوال المسموح بها:
@@ -76,6 +77,7 @@ bulk_message_reference,مرجع الرسالة الجماعية
 Business ID,معرّف الأعمال
 button,زر
 C,ج
+Campaign in cool-down. Next batch scheduled at: {0},الحملة في فترة توقف مؤقت بين الدفعات. موعد الدفعة القادمة: {0}
 Campaign is either not submitted or already completed.,الحملة إما غير معتمدة أو مكتملة بالفعل.
 Category,الفئة
 Channel Routing,توجيه القنوات
@@ -83,7 +85,7 @@ Chats,المحادثات
 Chats = numbers you have actually messaged with. Contacts = all saved contacts on the device.,المحادثات = الأرقام التي تواصلت معها فعلياً. جهات الاتصال = جميع جهات الاتصال المحفوظة في الجهاز.
 Check Progress,فحص التقدم
 Check Status,فحص الحالة
-Checked {0} instance(s). {1} no longer exist on Mubtkir API and were reset for re-creation: {2},تم فحص {0} نسخة. {1} لم تعد موجودة على Mubtkir API وأُعيد تعيينها لإعادة الإنشاء: {2}
+Checked {0} instance(s). {1} no longer exist on Mubtkir API and were reset for re-creation: {2},تم فحص {0} نسخة. {1} لم تعد موجودة على Mubtkir API وتمت إعادة تعيينها لإعادة الإنشاء: {2}
 Checking connection status...,جاري فحص حالة الاتصال...
 "Choose whether to use one template, rotate multiple templates among recipients, or use a custom template per recipient.",اختر ما إذا كنت تريد استخدام قالب موحد، أو تدوير عدة قوالب بين المستلمين، أو استخدام قالب مخصص لكل مستلم.
 Cleared,تم التحقق
@@ -110,6 +112,7 @@ Connection Error,خطأ في الاتصال
 Connection Failed,فشل الاتصال
 Connection Monitoring,مراقبة الاتصال
 Connection Status,حالة الاتصال
+Connection status: {0},حالة الاتصال: {0}
 Connection Successful,تم الاتصال بنجاح
 contact,جهة اتصال
 Contacting Mubtkir API...,جاري الاتصال بـ Mubtkir API...
@@ -128,6 +131,7 @@ Create Instance,إنشاء النسخة
 Create this instance in Mubtkir API? This will register the instance name and prepare it for QR scanning.,إنشاء هذه النسخة في Mubtkir API؟ سيسجّل هذا اسم النسخة ويجهّزها لمسح رمز QR.
 Create your first Whatsapp Instance,أنشئ أول نسخة واتساب
 Created On,تاريخ الإنشاء
+Created {0} leads ({1} already existed).,تم إنشاء {0} عميل محتمل ({1} كانت موجودة مسبقاً).
 Creating instance in Mubtkir API...,جاري إنشاء النسخة في Mubtkir API...
 Credentials (System Manager only),بيانات الاعتماد (لمدير النظام فقط)
 CSV,ملف CSV
@@ -151,7 +155,7 @@ Days Before or After,الأيام قبل أو بعد
 Dead,خامل
 Deep History Search,بحث عميق في السجل
 Default Channel,القناة الافتراضية
-Default Channel must be Meta or Evolution.,يجب أن تكون القناة الافتراضية إما Meta أو Evolution.
+Default Channel must be Meta or Mubtkir API (Evolution).,يجب أن تكون القناة الافتراضية إما Meta أو Mubtkir API.
 "Default sending channel used by messages, notifications, bulk sends and scheduled reports.",قناة الإرسال الافتراضية المستخدمة في الرسائل والإشعارات والإرسال الجماعي والتقارير المجدولة.
 Default Server,الخادم الافتراضي
 Delivered,مُوصّلة
@@ -182,11 +186,9 @@ Engagement Status,حالة التفاعل
 Enter a recipient mobile number or select a party.,أدخل رقم جوال المستلم أو اختر جهة التعامل.
 Enter fields in the right sequence as per the template parameters.,أدخل الحقول بالترتيب الصحيح حسب متغيرات القالب.
 Event Frequency,تكرار الحدث
-Evolution,Evolution
+Evolution,Mubtkir API
 Evolution Phone Settings,إعدادات هاتف Mubtkir API
-Evolution response,رد Evolution
 Evolution Server,خادم Mubtkir API
-Evolution Webhook Secret,الرمز السري لـ Webhook في Evolution
 Example:,مثال:
 Excel,ملف Excel
 Exists In,موجود في
@@ -195,7 +197,7 @@ Expired or invalid media link.,رابط الوسائط منتهي الصلاحي
 Export to Excel,تصدير إلى Excel
 Failed,فاشلة
 Failed Messages,الرسائل الفاشلة
-Failed to send via Evolution: {0},فشل الإرسال عبر Evolution: {0}
+Failed to send via Mubtkir API: {0},فشل الإرسال عبر Mubtkir API: {0}
 Failed to send WhatsApp message,فشل إرسال رسالة واتساب
 Failed to trigger notifications,فشل تشغيل الإشعارات
 Fetch numbers from the instance using the filters below.,جلب الأرقام من النسخة باستخدام الفلاتر بالأسفل.
@@ -302,8 +304,8 @@ Lead,عميل محتمل
 Lead Source,مصدر العميل المحتمل
 Leave empty to queue immediately after submission. Future times are picked up automatically by the scheduler.,اتركه فارغاً للجدولة فور الاعتماد. الأوقات المستقبلية يتم التقاطها وتشغيلها تلقائياً بواسطة المجدول.
 Leave empty to send immediately after submission,اتركه فارغاً للإرسال فوراً بعد الترحيل
-Legacy credential. Stored encrypted. Prefer Evolution Server + Whatsapp Instance for new setups.,بيانات اعتماد قديمة مخزنة مشفرة. يُفضل استخدام خادم Evolution + نسخة واتساب للإعدادات الجديدة.
-Legacy setting. Prefer Evolution Server for new setups.,إعداد قديم. يُفضل استخدام خادم Evolution للإعدادات الجديدة.
+Legacy credential. Stored encrypted. Prefer Mubtkir API Server + Whatsapp Instance for new setups.,بيانات اعتماد قديمة مخزنة مشفرة. يُفضل استخدام خادم Mubtkir API + نسخة واتساب للإعدادات الجديدة.
+Legacy setting. Prefer Mubtkir API Server for new setups.,إعداد قديم. يُفضل استخدام خادم Mubtkir API للإعدادات الجديدة.
 "Legacy settings. Use <b>Whatsapp Instance</b> for connection, QR code, status and logout. Existing API keys are migrated securely during update.",إعدادات قديمة. استخدم <b>نسخة واتساب</b> للاتصال ورمز QR والحالة وتسجيل الخروج. يتم نقل مفاتيح API الحالية بأمان أثناء التحديث.
 Linked DocType,مستند مرتبط
 Linked User,المستخدم المرتبط
@@ -341,7 +343,7 @@ Message ID,معرف الرسالة
 Message Preview,معاينة الرسالة
 Message Progress,تقدم الرسائل
 Message Template,قالب الرسالة
-Message text is required for an Evolution text message.,نص الرسالة مطلوب لرسالة نصية عبر Evolution.
+Message text is required for a Mubtkir API text message.,نص الرسالة مطلوب لرسالة نصية عبر Mubtkir API.
 Message text is required.,نص الرسالة مطلوب.
 Message Type,نوع الرسالة
 Messages,الرسائل
@@ -349,6 +351,7 @@ Messaging,المراسلة
 Meta,Meta
 Meta Cloud API Settings,إعدادات Meta Cloud API
 Meta Data,بيانات Meta
+Meta is the selected WhatsApp channel but no valid Meta token is configured. Add the token or change Default Channel to Mubtkir API in WhatsApp Settings.,تم اختيار Meta كقناة واتساب ولكن لم يتم تكوين رمز Meta صالح. أضف الرمز أو غيّر القناة الافتراضية إلى Mubtkir API في إعدادات واتساب.
 Meta sending for content type {0} is not supported.,إرسال Meta لنوع المحتوى {0} غير مدعوم.
 Meta Settings Incomplete,إعدادات Meta غير مكتملة
 Meta Token Missing,رمز Meta المميز مفقود
@@ -374,11 +377,13 @@ Mubtkir API error: {0},خطأ في Mubtkir API: {0}
 Mubtkir API error: {0} — {1},خطأ في Mubtkir API: {0} — {1}
 Mubtkir API Phone Settings,إعدادات هاتف Mubtkir API
 Mubtkir API Phone Settings not configured,إعدادات هاتف Mubtkir API غير مضبوطة
+Mubtkir API response,رد Mubtkir API
 Mubtkir API Server,خادم Mubtkir API
 Mubtkir API server is reachable and responding correctly.,خادم Mubtkir API متاح ويستجيب بشكل صحيح.
 Mubtkir API server that hosts this instance.,خادم Mubtkir API الذي يستضيف هذه النسخة.
 Mubtkir API server used by default when creating new WhatsApp instances.,خادم Mubtkir API المستخدم افتراضياً عند إنشاء نسخ واتساب جديدة.
 Mubtkir API Server {0} is missing its Base URL or API Key.,خادم Mubtkir API {0} يفتقد عنوان Base URL أو مفتاح API.
+Mubtkir API Webhook Secret,الرمز السري لويب هوك Mubtkir API
 Multiple WhatsApp Notifications match this document. Disable the extra notifications or keep one matching notification.,تتطابق إشعارات واتساب متعددة مع هذا المستند. يرجى تعطيل الإشعارات الإضافية أو الإبقاء على إشعار مطابق واحد.
 Name,الاسم
 Name Field,حقل الاسم
@@ -391,7 +396,7 @@ New WhatsApp Recipient List,قائمة مستلمي واتساب جديدة
 New WhatsApp Templates,قالب واتساب جديد
 Next batch queued for sending,تمت جدولة الدفعة التالية للإرسال
 Next Batch Scheduled Time,موعد الدفعة القادمة المجدول
-No active Evolution Server is configured. Set Default Server in WhatsApp Settings.,لم يتم تكوين خادم Evolution نشط. حدد الخادم الافتراضي في إعدادات واتساب.
+No active Mubtkir API Server is configured. Set Default Server in WhatsApp Settings.,لم يتم تكوين خادم Mubtkir API نشط. حدد الخادم الافتراضي في إعدادات واتساب.
 No active WhatsApp Notification for this document status. Configure an automatic notification first.,لا يوجد إشعار واتساب نشط لحالة المستند هذه. يرجى تكوين إشعار تلقائي أولاً.
 No alerts for today,لا توجد تنبيهات لليوم
 No Data,لا توجد بيانات
@@ -403,6 +408,7 @@ No report specified.,لم يُحدَّد تقرير.
 No WhatsApp instance available to send from. Set 'Send From Instance'.,لا توجد نسخة واتساب متاحة للإرسال منها. حدّد «الإرسال من النسخة».
 No WhatsApp instance linked,لا توجد نسخة واتساب مرتبطة
 No WhatsApp instance to send from. Set 'Send From Instance'.,لا توجد نسخة واتساب للإرسال منها. حدّد «الإرسال من النسخة».
+No WhatsApp Mubtkir API instance is available. Link an instance to the user or create a WhatsApp instance.,لا توجد نسخة واتساب متاحة على Mubtkir API. اربط نسخة بالمستخدم أو أنشئ نسخة واتساب.
 Not permitted to export this report.,غير مصرح لك بتصدير هذا التقرير.
 Not permitted to send WhatsApp messages,غير مصرح لك بإرسال رسائل واتساب
 Notification,إشعار
@@ -427,10 +433,10 @@ Only With Name,بالاسم فقط
 Open Whatsapp Instances,فتح نسخ واتساب
 "Open WhatsApp on your phone, go to Settings → Linked Devices → Link a Device.",افتح واتساب على جوالك، اذهب إلى الإعدادات ← الأجهزة المرتبطة ← ربط جهاز.
 "Optional filters passed to the report, as a JSON object. Example: {""company"": ""My Co"", ""from_date"": ""2026-01-01""}.","فلاتر اختيارية تُمرر للتقرير ككائن JSON. مثال: {""company"": ""My Co"", ""from_date"": ""2026-01-01""}."
-"Optional image (PNG, JPG, WEBP), PDF, video or audio. When using Evolution API, images are sent directly to WhatsApp with your message text as a caption.","صورة اختيارية (PNG, JPG, WEBP) أو ملف PDF أو فيديو أو صوت. عند استخدام Evolution API، تُرسل الصور مباشرة لواتساب مع نص الرسالة كشرح توضيحي."
+"Optional image (PNG, JPG, WEBP), PDF, video or audio. When using Mubtkir API, images are sent directly to WhatsApp with your message text as a caption.","صورة اختيارية (PNG, JPG, WEBP) أو ملف PDF أو فيديو أو صوت. عند استخدام Mubtkir API، تُرسل الصور مباشرة لواتساب مع نص الرسالة كشرح توضيحي."
 "Optional media for the campaign: image, PDF, video or audio. Uploaded from your device or picked from ERPNext files.",وسائط اختيارية للحملة: صورة أو PDF أو فيديو أو صوت. تُرفع من جهازك أو تُختار من ملفات ERPNext.
 "Optional mobile number (with country code) of the company supervisor, for future WhatsApp-based alerts.",رقم جوال اختياري (مع رمز الدولة) لمشرف الشركة، لتنبيهات واتساب المستقبلية.
-"Optional shared secret for Evolution webhooks. When set, requests must send it in X-Webhook-Secret, X-Evolution-Webhook-Secret, Authorization Bearer, or ?secret=.",رمز سري مشترك اختياري لـ webhooks الخاصة بـ Evolution. عند تعيينه، يجب إرساله في الترويسات X-Webhook-Secret أو X-Evolution-Webhook-Secret أو Authorization Bearer أو ?secret=.
+"Optional shared secret for Mubtkir API webhooks. When set, requests must send it in X-Webhook-Secret, X-Evolution-Webhook-Secret, Authorization Bearer, or ?secret=.",رمز سري مشترك اختياري لويب هوك Mubtkir API. عند تعيينه، يجب إرساله في الترويسات X-Webhook-Secret أو X-Evolution-Webhook-Secret أو Authorization Bearer أو ?secret=.
 Optional text sent with the report file.,نص اختياري يُرسل مع ملف التقرير.
 Optional WhatsApp Template specific to this recipient,قالب واتساب اختياري مخصص لهذا المستلم
 "Optional. If set, the report is sent to this number and the party lookup is skipped.",اختياري. إذا تم تحديده، يُرسل التقرير إلى هذا الرقم مباشرة ويتم تجاوز البحث عن العميل.
@@ -443,11 +449,12 @@ Party Type,نوع الطرف
 PDF,ملف PDF
 PDF Generation Error,خطأ في إنشاء PDF
 PDF generation failed due to network error. Please ensure your site URL is properly configured in site_config.json (set 'host_name,فشل إنشاء ملف PDF بسبب خطأ في الشبكة. يرجى التأكد من ضبط رابط الموقع بشكل صحيح في site_config.json
+PDF generation failed due to network error. Please ensure your site URL is properly configured in site_config.json (set 'host_name') or use a publicly accessible URL instead of localhost.,فشل إنشاء ملف PDF بسبب خطأ في الشبكة. يرجى التأكد من تكوين رابط الموقع بشكل صحيح في site_config.json (تعيين 'host_name') أو استخدام رابط متاح عاماً بدلاً من localhost.
 Pending,قيد الانتظار
 Pending Messages,الرسائل المعلّقة
 Per Recipient,قالب مخصص لكل مستلم
 Per-instance API key returned by the Mubtkir API. Visible to System Manager only.,مفتاح API لكل نسخة يُرجعه Mubtkir API. مرئي لمدير النظام فقط.
-"Per-recipient diagnostics: endpoint, HTTP status and the raw Evolution response. Use it to trace why a message did not arrive.",تشخيص لكل مستلم: نقطة النهاية وحالة HTTP ورد Evolution الخام. استخدمه لتتبّع سبب عدم وصول الرسالة.
+"Per-recipient diagnostics: endpoint, HTTP status and the raw Mubtkir API response. Use it to trace why a message did not arrive.",تشخيص لكل مستلم: نقطة النهاية وحالة HTTP ورد Mubtkir API الخام. استخدمه لتتبّع سبب عدم وصول الرسالة.
 Phone Field,حقل رقم الجوال
 Phone ID,معرّف الهاتف
 Phone Number,رقم الهاتف
@@ -476,12 +483,15 @@ Primary Contact,جهة الاتصال الرئيسية
 Print Format,تنسيق الطباعة
 Print format to attach as PDF. Leave empty to use default.,قالب الطباعة المراد إرفاقه كـ PDF. اتركه فارغاً لاستخدام الافتراضي.
 Profile Name,اسم الملف الشخصي
-Pull each number's full conversation history from Evolution (includes old chats before webhook). Slower but accurate. Off = use only messages stored in ERPNext.,سحب سجل المحادثات الكامل لكل رقم من Evolution (يشمل الدردشات القديمة قبل الويب هوك). أبطأ ولكنه دقيق. إيقاف = استخدام الرسائل المخزنة في ERPNext فقط.
+Pull each number's full conversation history from Mubtkir API (includes old chats before webhook). Slower but accurate. Off = use only messages stored in ERPNext.,سحب سجل المحادثات الكامل لكل رقم من Mubtkir API (يشمل الدردشات القديمة قبل الويب هوك). أبطأ ولكنه دقيق. إيقاف = استخدام الرسائل المخزنة في ERPNext فقط.
 Pull Numbers,سحب الأرقام
 Pulled,تم السحب
 Pulled Numbers,الأرقام المسحوبة
+Pulled {0} numbers,تم سحب {0} رقم
+Pulled {0} · Selected {1},تم سحب {0} · المحدد {1}
 Pulling numbers from WhatsApp...,جاري سحب الأرقام من واتساب...
 Python expression that must be true to send. See the Help section below for ready-to-use examples (click an example to insert it).,تعبير Python يجب أن يكون صحيحاً للإرسال. راجع قسم المساعدة أدناه لأمثلة جاهزة (اضغط على مثال لإدراجه).
+Quality {0}%,الجودة {0}%
 Queued,في الطابور
 Quick preset: pull only Dead numbers (90+ days) for a re-engagement campaign.,إعداد سريع: سحب الأرقام الخاملة فقط (90+ يوماً) لحملة إعادة تنشيط وتفاعل.
 Random Delay Between Messages,فاصل زمني عشوائي بين الرسائل
@@ -529,6 +539,7 @@ Report Builder columns are missing. Refresh the report and try again.,أعمدة
 Report Builder settings require a Report Builder report.,إعدادات منشئ التقارير تتطلب تقرير من نوع منشئ التقارير.
 Report exceeds {0} rows. Narrow the filters before sending.,يتجاوز التقرير {0} صفاً. يرجى تضييق الفلاتر قبل الإرسال.
 Report Filters (JSON),فلاتر التقرير (JSON)
+"Report Filters must be a JSON object (e.g. {""company"": ""My Co""}).","يجب أن تكون مرشحات التقرير كائن JSON (مثال: {""company"": ""My Co""})."
 "Report Filters must be a JSON object (e.g. {\""company\"": \""My Co\""}).","يجب أن تكون فلاتر التقرير بصيغة كائن JSON (مثال: {""company"": ""شركتي""})."
 Report Filters must be valid JSON.,يجب أن تكون فلاتر التقرير بصيغة JSON صحيحة.
 Report sent.,تم إرسال التقرير.
@@ -547,6 +558,7 @@ Sample Values,قيم تجريبية
 Saturday,السبت
 Save / Export,حفظ / تصدير
 Save as Scheduled,حفظ كمجدول
+Save complete for {0},اكتمل الحفظ لـ {0}
 Save form before importing,احفظ النموذج قبل الاستيراد
 Save Selected,حفظ المحدد
 Save the document before sending.,احفظ المستند قبل الإرسال.
@@ -555,6 +567,7 @@ Save this Report Builder report before scheduling it.,احفظ تقرير منش
 Saved Report Builder Settings,إعدادات منشئ التقارير المحفوظة
 Saved. Review the schedule and enable it.,تم الحفظ. راجع الجدولة وفعّلها.
 Saving selected numbers...,جاري حفظ الأرقام المحددة...
+Saving {0} numbers in the background. You will be notified when done.,جارٍ حفظ {0} رقم في الخلفية. سيتم إشعارك عند الانتهاء.
 Scan the QR Code with WhatsApp,امسح رمز QR بواسطة واتساب
 Schedule,الجدولة
 Scheduled Time,الوقت المجدول
@@ -616,6 +629,7 @@ Status,الحالة
 Status Indicator,مؤشر الحالة
 Success,نجاح
 Successfully Sent to,تم الإرسال بنجاح إلى
+Successfully sent to {0} via {1},تم الإرسال بنجاح إلى {0} عبر {1}
 Sunday,الأحد
 Supplier,مورّد
 Sync Complete,اكتملت المزامنة
@@ -654,6 +668,7 @@ The report changed. Close this dialog and open it from the current report.,تم 
 The selected WhatsApp Template has no message body.,قالب واتساب المختار ليس له نص رسالة.
 The specific recipient. Their mobile number is resolved from the linked primary contact.,المستلم المحدد. يتم جلب رقم جواله من جهة الاتصال الرئيسية المرتبطة.
 The user who owns this instance. A user may own at most one instance.,المستخدم المالك لهذه النسخة. يمكن للمستخدم امتلاك نسخة واحدة كحد أقصى.
+The WhatsApp instance <b>{0}</b> (number {1}) has lost its connection and is no longer able to send or receive messages.,فقدت نسخة واتساب <b>{0}</b> (الرقم {1}) اتصالها ولم تعد قادرة على إرسال أو استقبال الرسائل.
 The WhatsApp Notification does not have a template.,إشعار واتساب لا يحتوي على قالب.
 The WhatsApp Template used as the campaign message.,قالب واتساب المستخدم كرسالة الحملة.
 "This instance no longer exists on the Mubtkir API server. The record has been kept and reset — use ""Create Instance"" to re-create it under the same name.",لم تعد هذه النسخة موجودة على خادم Mubtkir API. تم الاحتفاظ بالسجل وإعادة تعيينه — استخدم «إنشاء النسخة» لإعادة إنشائها بنفس الاسم.
@@ -688,6 +703,8 @@ Use the Export to Excel button for Excel output.,استخدم زر التصدي�
 Use WhatsApp Template for Message,استخدام قالب واتساب للرسالة
 User,المستخدم
 User Already Linked,المستخدم مرتبط بالفعل
+User {0} already has a WhatsApp instance ({1}). Only one instance is allowed per user.,المستخدم {0} لديه بالفعل نسخة واتساب ({1}). يُسمح بنسخة واحدة فقط لكل مستخدم.
+User {0} is already linked to instance {1}. Only one instance is allowed per user.,المستخدم {0} مرتبط بالفعل بالنسخة {1}. يُسمح بنسخة واحدة فقط لكل مستخدم.
 UTILITY,خدمي
 Validate Recipients,التحقق من المستلمين
 Validation Results,نتائج التحقق
@@ -700,7 +717,7 @@ video,فيديو
 View Send Log,عرض سجل الإرسال
 Wait Between Batches (Hours),فترة الانتظار بين الدفعات (بالساعات)
 Waiting for the connection... this dialog will refresh automatically.,في انتظار الاتصال... ستُحدَّث هذه النافذة تلقائياً.
-Webhook Security,أمان Webhook
+Webhook Security,أمان الويب هوك (Webhook)
 Webhook Verify Token,رمز التحقق للويب هوك
 Wednesday,الأربعاء
 Weekly,أسبوعي
@@ -715,7 +732,7 @@ WhatsApp Disabled,واتساب معطّل
 WhatsApp Disconnected,واتساب منقطع
 Whatsapp Instance,نسخة واتساب
 WhatsApp Instance,نسخة واتساب
-WhatsApp instance {0} has no Evolution Server configured.,نسخة واتساب {0} لا يوجد خادم Evolution محدد لها.
+WhatsApp instance {0} has no Mubtkir API Server configured.,نسخة واتساب {0} لا يوجد خادم Mubtkir API محدد لها.
 WhatsApp instance {0} was not found.,لم يتم العثور على نسخة واتساب {0}.
 WhatsApp Management,إدارة واتساب
 WhatsApp Message,رسالة واتساب
@@ -750,6 +767,7 @@ You are not authorized to use this WhatsApp instance.,غير مصرح لك با�
 You are not permitted to delete WhatsApp instances.,غير مصرح لك بحذف نسخ واتساب.
 You are not permitted to sync Mubtkir API servers.,غير مسموح لك بمزامنة خوادم Mubtkir API.
 You haven't created a Whatsapp Instance yet,لم تنشئ نسخة واتساب بعد
+{0} must be a JSON object.,يجب أن يكون {0} كائن JSON.
 طريقة استخدام هذه الشاشة,طريقة استخدام هذه الشاشة
 عن هذه الشاشة,عن هذه الشاشة
 ⚠ WhatsApp disconnected! Click the status dot to reconnect.,⚠ واتساب غير متصل! اضغط على نقطة الحالة لإعادة الاتصال.

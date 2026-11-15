@@ -29,7 +29,7 @@ function sync_instances(frm) {
 					title: __("Sync Complete"),
 					indicator: "orange",
 					message: __(
-						"Checked {0} instance(s). {1} no longer exist on Evolution and were reset for re-creation: {2}",
+						"Checked {0} instance(s). {1} no longer exist on Mubtkir API and were reset for re-creation: {2}",
 						[msg.checked, missing.length, missing.join(", ")]
 					),
 				});

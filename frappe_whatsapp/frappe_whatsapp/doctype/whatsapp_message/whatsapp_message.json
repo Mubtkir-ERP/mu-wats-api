@@ -65,7 +65,7 @@
    "description": "Mobile number with country code",
    "fieldname": "to",
    "fieldtype": "Data",
-   "label": "TO ",
+   "label": "TO",
    "set_only_once": 1
   },
   {

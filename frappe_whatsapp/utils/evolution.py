@@ -48,7 +48,7 @@ def resolve_instance(instance_name=None, user=None):
 
     server = frappe.db.get_value("Whatsapp Instance", instance_name, "evolution_server")
     if not server:
-        frappe.throw(_("WhatsApp instance {0} has no Evolution Server configured.").format(instance_name))
+        frappe.throw(_("WhatsApp instance {0} has no Mubtkir API Server configured.").format(instance_name))
     base_url, api_key = _server_credentials(server)
     return base_url, api_key, instance_name
 
@@ -76,7 +76,7 @@ def send_text(number, text, instance_name=None, base_url=None, api_key=None, ope
     if not clean_number:
         frappe.throw(_("Recipient mobile number is required."))
     if text is None or str(text).strip() == "":
-        frappe.throw(_("Message text is required for an Evolution text message."))
+        frappe.throw(_("Message text is required for a Mubtkir API text message."))
     payload = {"number": clean_number, "text": str(text)}
     return _send_request(
         base_url, f"/message/sendText/{instance_name}", api_key, payload, operation_key

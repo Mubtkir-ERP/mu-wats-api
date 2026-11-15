@@ -272,7 +272,7 @@
    "label": "Media & Image Attachments"
   },
   {
-   "description": "Optional image (PNG, JPG, WEBP), PDF, video or audio. When using Evolution API, images are sent directly to WhatsApp with your message text as a caption.",
+   "description": "Optional image (PNG, JPG, WEBP), PDF, video or audio. When using Mubtkir API, images are sent directly to WhatsApp with your message text as a caption.",
    "fieldname": "attach",
    "fieldtype": "Attach",
    "label": "Attach Image / Media"
@@ -300,7 +300,7 @@
    "read_only": 1
   },
   {
-   "description": "Per-recipient diagnostics: endpoint, HTTP status and the raw Evolution response. Use it to trace why a message did not arrive.",
+   "description": "Per-recipient diagnostics: endpoint, HTTP status and the raw Mubtkir API response. Use it to trace why a message did not arrive.",
    "fieldname": "send_log",
    "fieldtype": "Code",
    "label": "Send Log",

@@ -10,7 +10,7 @@ class WhatsAppSettings(Document):
     def validate(self):
         self.default_channel = self.default_channel or "Evolution"
         if self.default_channel not in ("Meta", "Evolution"):
-            frappe.throw(_("Default Channel must be Meta or Evolution."))
+            frappe.throw(_("Default Channel must be Meta or Mubtkir API (Evolution)."))
 
         if self.retention_days is not None and int(self.retention_days or 0) < 0:
             frappe.throw(_("Retention Days cannot be negative."))

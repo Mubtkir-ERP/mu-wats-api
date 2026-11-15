@@ -197,7 +197,7 @@ function send_test_message(frm) {
 						<div style="padding:6px;">
 							<p><b>${__("Sent to")}:</b> ${frappe.utils.escape_html(m.number_sent || "")}</p>
 							<p><b>${__("HTTP Status")}:</b> <span style="color:${color};">${m.status_code}</span></p>
-							<p><b>${__("Evolution response")}:</b></p>
+							<p><b>${__("Mubtkir API response")}:</b></p>
 							<pre style="max-height:40vh;overflow:auto;white-space:pre-wrap;word-break:break-word;
 								background:var(--fg-color,#f5f5f5);padding:10px;border-radius:6px;font-size:12px;">${frappe.utils.escape_html(m.response || "")}</pre>
 							<p style="color:var(--text-muted,#888);">${__("If the response looks OK but the message did not arrive: check that the number is a real WhatsApp account and that this instance is truly connected (phone → Linked Devices).")}</p>

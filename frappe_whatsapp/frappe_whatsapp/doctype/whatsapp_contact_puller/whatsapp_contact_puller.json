@@ -232,7 +232,7 @@
    "fieldtype": "Check",
    "label": "Deep History Search",
    "default": "1",
-   "description": "Pull each number's full conversation history from Evolution (includes old chats before webhook). Slower but accurate. Off = use only messages stored in ERPNext."
+   "description": "Pull each number's full conversation history from Mubtkir API (includes old chats before webhook). Slower but accurate. Off = use only messages stored in ERPNext."
   },
   {
    "fieldname": "history_limit",

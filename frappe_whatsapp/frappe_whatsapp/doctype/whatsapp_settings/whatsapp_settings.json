@@ -156,8 +156,8 @@
   {
    "fieldname": "evolution_webhook_secret",
    "fieldtype": "Password",
-   "label": "Evolution Webhook Secret",
-   "description": "Optional shared secret for Evolution webhooks. When set, requests must send it in X-Webhook-Secret, X-Evolution-Webhook-Secret, Authorization Bearer, or ?secret=."
+   "label": "Mubtkir API Webhook Secret",
+   "description": "Optional shared secret for Mubtkir API webhooks. When set, requests must send it in X-Webhook-Secret, X-Evolution-Webhook-Secret, Authorization Bearer, or ?secret=."
   },
   {
    "fieldname": "monitoring_section",

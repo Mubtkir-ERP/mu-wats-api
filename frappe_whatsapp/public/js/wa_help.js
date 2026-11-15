@@ -81,32 +81,18 @@ frappe_whatsapp.DOCTYPE_HELP = {
 	},
 	"Bulk WhatsApp Message": {
 		en: [
-			"This screen sends bulk WhatsApp campaigns to multiple recipients at once — for marketing, announcements, customer follow-ups or reminders, equipped with advanced anti-ban protection and warming algorithms.",
-			"Key Steps: 1) Set a Title and select the Send-From WhatsApp instance. 2) Choose recipients: Individual (add rows) or a saved Recipient List. 3) Write your message or turn on «Use Template». 4) Configure the random delay and batch cooling settings to prevent phone number bans. 5) Optionally attach an image/file and set a Scheduled Time, then Submit. Always use «Preview Messages» to verify the generated text before sending.",
-			"Anti-Ban & Batch Warming System (Cool-down):",
-			"• Random Delay: Set Min and Max delay in seconds (e.g. 30 to 150 seconds) to emulate natural human messaging behavior.",
-			"• Batch Sending & Cool-down: Specify batch size (e.g. 20 messages) and wait time in hours (e.g. 24 hours). The system sends the batch, enters a cool-down pause, and the background scheduler automatically triggers the next batch when the time arrives. You can also click «Send Next Batch Now» to resume immediately.",
-			"• Gradual Warm-up: Automatically scales up batch size (e.g. +10 messages every 2 batches) up to a safe ceiling (e.g. 50 messages/day) to build number reputation safely.",
-			"Template Rotation & Message Variations (Spintax):",
-			"• Template Mode: Choose «Single Template», «Rotate Multiple Templates» (cycles through multiple templates across recipients to break repetitive spam fingerprint patterns), or «Per Recipient».",
-			"• Spintax Syntax: In plain text messages, use pipe-separated variations inside curly braces: {Hello|Hi|Greetings} {name}, to generate unique text variations per contact.",
-			"• Dynamic Placeholders: Use {name} for recipient's name, {mobile} for phone number, or {{1}}, {{2}}... for template parameters (Common or Unique from Recipient Data).",
-			"Media & Image Attachments:",
-			"• Attach an image (PNG, JPG, WEBP), PDF, video or audio file. When sending via Evolution API, the image is delivered directly with your message text or template body displayed as an image caption.",
+			"This screen sends bulk WhatsApp campaigns to multiple recipients at once — for marketing, announcements, customer follow-ups or reminders, equipped with anti-ban protection and gradual ramp-up.",
+			"Basic & Recipient Fields: • Title: Campaign name. • Send From Instance: The connected WhatsApp number used to send (leave empty to use the current user's instance). • Recipient Type: Choose «Individual» to add rows manually in Recipients (each row has Mobile Number, Name, Recipient Data JSON, and optional per-row Template), or «Recipient List» to target a saved list. • Recipient Count: Total recipients queued.",
+			"Message & Template Fields: • Use Template: Enable to send an approved template instead of free text. • Template Mode: «Single Template» (one template for all), «Rotate Multiple Templates» (cycles through the Rotating Templates table to avoid identical message fingerprints), or «Per Recipient» (uses the Template column on each recipient row). • Variable Type & Template Variables: «Common» applies one JSON object to all recipients; «Unique» reads per-row Recipient Data JSON. • Message Content: Plain text when Use Template is off — supports {name}, {mobile}, and Spintax {Hi|Hello|Welcome}.",
+			"Delay & Anti-Ban Fields: • Min / Max Delay (Seconds): Random pause between consecutive messages (e.g. 30 to 150 sec) to mimic human sending. • Enable Batch Sending (Anti-Ban): Splits the campaign into limited batches. • Batch Size (Messages): Messages per batch before pausing (e.g. 20). • Wait Between Batches (Hours): Pause duration in hours between batches (e.g. 24 or 48 hours). • Enable Gradual Ramp-up: Automatically increases batch size after every «Increase Every (Batches)» by «Increase Batch Size By» up to «Max Batch Size Ceiling» (e.g. 50/day). • Progress Fields (Completed Batches, Sent in Current Batch, Next Batch At): Track live progress; use «Send Next Batch Now» to resume immediately or let the scheduler resume automatically.",
+			"Media, Schedule & Diagnostics: • Attach Image / Media: Optional image (PNG, JPG, WEBP), PDF, video or audio. Over Mubtkir API, images are sent directly with your message text or template body as the caption. • Scheduled Time: Leave empty to queue immediately on Submit, or pick a future date/time. • Send Log / Sent Count / Status: Shows per-recipient API responses and overall campaign status. Always click «Preview Messages» before submitting.",
 		],
 		ar: [
-			"هذه الشاشة تُرسل حملات رسائل واتساب جماعية إلى عدة مستلمين دفعة واحدة — للتسويق، الإعلانات، أو التذكيرات، مع نظام متقدم للحماية من الحظر وتدرّج حجم الإرسال.",
-			"الخطوات الأساسية: ١) اضبط عنواناً للحملة وحدد نسخة واتساب المُرسِلة. ٢) اختر المستلمين: فردي (إضافة أرقام يدوياً) أو قائمة مستلمين محفوظة. ٣) حدد نص الرسالة أو فعّل «استخدام قالب». ٤) اضبط الفاصل العشوائي بين الرسائل وإعدادات الدفعات لحماية الرقم. ٥) اختيارياً أرفق صورة أو ملف واضبط وقتاً مجدولاً ثم رحّل المستند. استخدم «معاينة الرسائل» دائماً للتأكد من النصوص النهائية قبل البدء.",
-			"الحماية من الحظر وجدولة الدفعات (Anti-Ban & Batch Scheduling):",
-			"• الفاصل العشوائي (Random Delay): حدد أدنى وأقصى تأخير بالثواني (مثلاً 30 إلى 150 ثانية) لمحاكاة الإرسال البشري الطبيعي.",
-			"• الإرسال على دفعات والتوقف المؤقت (Batch Sending): حدد عدد الرسائل في كل دفعة (مثلاً 20 رسالة) ومدة الانتظار بالساعات (مثلاً 24 ساعة). يقوم النظام بإرسال الدفعة ثم يتوقف مؤقتاً، ويستأنف المجدول تلقائياً إرسال الدفعة التالية عند حلول الوقت دون أي تدخل يدوي، مع إمكانية الضغط على «إرسال الدفعة التالية الآن» لتجاوز الانتظار.",
-			"• التدرّج في الإرسال (Gradual Ramp-up): خيار أوتوماتيكي لزيادة حجم الدفعة (مثلاً +10 رسائل كل دفعتين) حتى الوصول للحد الأقصى (مثلاً 50 رسالة/يوم) لحماية الأرقام الجديدة ورفع طاقتها بأمان.",
-			"تدوير القوالب وتنويع النصوص (Template Rotation & Spintax):",
-			"• نمط القالب (Template Mode): يمكنك اختيار «قالب موحد» للجميع، أو «تدوير عدة قوالب» حيث يتبدل النظام بين عدة قوالب بالتناوب على الأرقام لكسر نمط الرسائل المتطابقة ومنع رصد السبام، أو «قالب مخصص لكل مستلم».",
-			"• نصوص تبادلية (Spintax): في الرسائل العادية، اكتب صيغاً بديلة بين أقواس وعلامة | مثل: {مرحباً|أهلاً|السلام عليكم} {name}، ليختار النظام صياغة عشوائية مختلفة لكل رقم.",
-			"• المتغيرات المخصصة: استخدم {name} لاسم العميل، و {mobile} لرقم هاتفه، أو {{1}} و {{2}} لقوالب واتساب سواء بصيغة مشتركة للجميع أو فريدة من حقل Recipient Data.",
-			"إرفاق الصور والوسائط (Media Attachments):",
-			"• يمكنك إرفاق صورة (PNG, JPG, WEBP) أو ملف PDF أو فيديو؛ وعند الإرسال عبر Evolution API تُرسل الصورة وتصل للمستلم مباشرة في الواتساب مع ظهور نص الرسالة أو القالب كشرح توضيحي (Caption) تحت الصورة.",
+			"هذه الشاشة تُرسل حملات رسائل واتساب جماعية إلى عدة مستلمين دفعة واحدة — للتسويق أو الإعلانات أو التذكيرات، مع نظام متقدم للحماية من الحظر والتدرّج في حجم الإرسال.",
+			"الحقول الأساسية والمستلمون: • العنوان (Title): اسم الحملة. • الإرسال من النسخة (Send From Instance): رقم الواتساب المتصل المستخدم للإرسال (اتركه فارغاً لاستخدام نسخة المستخدم الحالي). • نوع المستلم (Recipient Type): اختر «فردي» لإضافة الأرقام يدوياً في جدول المستلمين (رقم الجوال، الاسم، بيانات المستلم JSON، وقالب خاص بالصف اختيارياً)، أو «قائمة مستلمين» لاختيار قائمة محفوظة. • عدد المستلمين: إجمالي الأرقام.",
+			"الرسالة والقوالب: • استخدام قالب (Use Template): فعّله لإرسال قالب معتمد بدلاً من النص الحر. • نمط القالب (Template Mode): «قالب موحد» للجميع، أو «تدوير عدة قوالب» للتبديل تلقائياً بين جدول «القوالب المتناوبة» لتجنب تكرار بصمة الرسالة، أو «قالب لكل مستلم» لقراءة القالب من كل صف. • نوع المتغيرات ومتغيرات القالب: «مشترك» يطبّق نفس القيم للجميع، و«فريد» يقرأ بيانات كل مستلم من صفه. • محتوى الرسالة: نص عادي عند إيقاف القالب ويدعم {name} و{mobile} والنصوص التبادلية {مرحباً|أهلاً|السلام عليكم}.",
+			"التأخير والحماية من الحظر: • أقل / أقصى تأخير (بالثواني): مهلة عشوائية بين كل رسالة وأخرى (مثلاً 30 إلى 150 ثانية). • تفعيل الإرسال على دفعات (حماية من الحظر): يقسّم الحملة إلى دفعات محدودة. • حجم الدفعة (عدد الرسائل): عدد الرسائل قبل التوقف (مثلاً 20). • مدة الانتظار بين الدفعات (بالساعات): ساعات التوقف بين كل دفعة والتي تليها (مثلاً 24 أو 48 ساعة). • تفعيل التدرّج التدريجي: يزيد حجم الدفعة تلقائياً بمقدار «زيادة حجم الدفعة بمقدار» كل «الزيادة كل (عدد دفعات)» حتى «الحد الأقصى لحجم الدفعة» (مثلاً 50 رسالة). • حقول التقدم (الدفعات المكتملة، المرسل في الدفعة الحالية، موعد الدفعة القادمة): تتابع الحالة تلقائياً عبر المجدول أو بزر «إرسال الدفعة التالية الآن».",
+			"المرفقات والجدولة والتشخيص: • إرفاق صورة / ملف وسائط: صورة (PNG, JPG, WEBP) أو PDF أو فيديو أو صوت؛ وعند الإرسال عبر Mubtkir API تُرسل الصورة مباشرة مع نص الرسالة كشرح توضيحي. • الوقت المجدول: اتركه فارغاً للإرسال فور الترحيل أو حدد وقتاً مستقبلياً. • سجل الإرسال / عدد المرسل / الحالة: يعرض ردود الـ API لكل رقم وحالة الحملة. استخدم «معاينة الرسائل» دائماً قبل الترحيل.",
 		],
 	},
 	"WhatsApp Contact Puller": {
@@ -204,7 +190,7 @@ frappe_whatsapp.render_doctype_help = function (frm) {
 			background: var(--fg-color, #fafafa);">
 			<div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
 				<i class="fa fa-info-circle" style="color:#25D366;"></i>
-				<span style="font-weight:600; font-size:1.05em;">${__("How to use this screen")} · ${__("طريقة استخدام هذه الشاشة")}</span>
+				<span style="font-weight:600; font-size:1.05em;">${__("How to use this screen")}</span>
 			</div>
 			<div dir="rtl" style="text-align:right; line-height:1.9; margin-bottom:14px;">${ar_html}</div>
 			<hr style="border:none; border-top:1px dashed var(--border-color, #ddd); margin:14px 0;">

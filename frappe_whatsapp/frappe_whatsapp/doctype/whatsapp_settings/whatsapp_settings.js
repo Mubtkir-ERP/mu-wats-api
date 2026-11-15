@@ -15,7 +15,7 @@ function set_channel_help(frm) {
     const field = frm.get_field('default_channel');
     if (!field) return;
     if (channel === 'Evolution') {
-        field.set_description(__('All send paths will use Evolution by default. A message can still override the channel individually.'));
+        field.set_description(__('All send paths will use Mubtkir API by default. A message can still override the channel individually.'));
     } else {
         field.set_description(__('All send paths will use Meta Cloud API by default. A message can still override the channel individually.'));
     }

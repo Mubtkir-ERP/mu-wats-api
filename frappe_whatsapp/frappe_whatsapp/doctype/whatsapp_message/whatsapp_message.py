@@ -198,7 +198,7 @@ class WhatsAppMessage(Document):
             self.status = "Failed"
             self.failure_reason = str(exc)[:1000]
             frappe.throw(
-                _("Failed to send via Evolution: {0}").format(str(exc)),
+                _("Failed to send via Mubtkir API: {0}").format(str(exc)),
                 title=_("WhatsApp Send Failed"),
             )
 
@@ -222,7 +222,7 @@ class WhatsAppMessage(Document):
             frappe.throw(
                 _(
                     "Meta is the selected WhatsApp channel but no valid Meta token is configured. "
-                    "Add the token or change Default Channel to Evolution in WhatsApp Settings."
+                    "Add the token or change Default Channel to Mubtkir API in WhatsApp Settings."
                 ),
                 title=_("Meta Token Missing"),
             )

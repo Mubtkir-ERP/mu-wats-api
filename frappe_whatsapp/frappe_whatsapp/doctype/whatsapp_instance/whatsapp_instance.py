@@ -45,7 +45,7 @@ class WhatsappInstance(Document):
 
 			self.evolution_server = default_server_name()
 		if not self.evolution_server:
-			frappe.throw(_("No active Evolution Server is configured. Set Default Server in WhatsApp Settings."))
+			frappe.throw(_("No active Mubtkir API Server is configured. Set Default Server in WhatsApp Settings."))
 		self.validate_single_instance_per_user()
 
 	def on_trash(self):

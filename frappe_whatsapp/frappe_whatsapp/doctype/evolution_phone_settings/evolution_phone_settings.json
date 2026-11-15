@@ -20,14 +20,14 @@
    "in_list_view": 1,
    "label": "Base URL",
    "reqd": 1,
-   "description": "Legacy setting. Prefer Evolution Server for new setups."
+   "description": "Legacy setting. Prefer Mubtkir API Server for new setups."
   },
   {
    "fieldname": "global_api_key",
    "fieldtype": "Password",
    "label": "Global Api Key",
    "reqd": 1,
-   "description": "Legacy credential. Stored encrypted. Prefer Evolution Server + Whatsapp Instance for new setups."
+   "description": "Legacy credential. Stored encrypted. Prefer Mubtkir API Server + Whatsapp Instance for new setups."
   },
   {
    "fieldname": "instance_name",

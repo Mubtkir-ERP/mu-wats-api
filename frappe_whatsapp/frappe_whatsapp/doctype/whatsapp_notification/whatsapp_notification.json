@@ -201,10 +201,10 @@
   },
   {
    "default": "0",
-   "description": "WhatsApp Template requires a document. ",
+   "description": "WhatsApp Template requires a document.",
    "fieldname": "attach_document_print",
    "fieldtype": "Check",
-   "label": " Attach Document Print"
+   "label": "Attach Document Print"
   },
   {
    "default": "0",
@@ -237,7 +237,7 @@
    "description": "Attach media from doctype field",
    "fieldname": "attach_from_field",
    "fieldtype": "Data",
-   "label": "Attach from field "
+   "label": "Attach from field"
   },
   {
    "fieldname": "recurring_section",

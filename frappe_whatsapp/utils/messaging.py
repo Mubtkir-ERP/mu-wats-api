@@ -97,7 +97,7 @@ def resolve_instance_name(instance_name: str | None = None, user: str | None = N
     if not name:
         frappe.throw(
             _(
-                "No WhatsApp Evolution instance is available. Link an instance to the user "
+                "No WhatsApp Mubtkir API instance is available. Link an instance to the user "
                 "or create a WhatsApp instance."
             )
         )
