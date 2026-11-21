@@ -1,3 +1,21 @@
+<!-- MUBTKIR-UNIFIED-README-START -->
+## تكامل واتساب للأعمال | Frappe WhatsApp
+
+تطبيق لربط ERPNext مع WhatsApp (Meta & Evolution API) لإرسال الفواتير، الإشعارات، والحملات التلقائية.
+* **الفئة المستهدفة:** الشركات، فرق المبيعات، وخدمة العملاء التي تتواصل عبر واتساب.
+
+WhatsApp integration for Frappe/ERPNext supporting Meta & Evolution API for invoices, alerts, and campaigns.
+* **Target Audience:** Businesses, sales teams, and customer support departments using WhatsApp.
+
+### تواصل معنا | Contact & Sales — [مبتكر للأنظمة السحابية | Mubtkir ERP](https://mubtkir.com)
+
+* 🌐 **الموقع الرسمي | Website:** [Mubtkir ERP — حلول ERPNext السحابية](https://mubtkir.com)
+* 📧 **البريد الإلكتروني | Email:** [sales@mubtkir.com](mailto:sales@mubtkir.com)
+* 📱 **الجوال | Mobile:** [+966547706865](tel:+966547706865)
+* 💬 **واتساب | WhatsApp:** [+966126810486](https://wa.me/966126810486)
+
+<!-- MUBTKIR-UNIFIED-README-END -->
+
 Frappe Whatsapp
 
 [Docs](https://shridarpatil.github.io/frappe_whatsapp/)
