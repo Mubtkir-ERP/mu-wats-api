@@ -201,11 +201,13 @@ class WhatsAppNotification(Document):
         # Resolve the recipient phone number. An explicit phone_no (e.g. from a
         # scheduled _data_list entry) is used directly; otherwise resolve from
         # the phone_source / phone_field configuration.
-        phone_number = phone_no or self.resolve_phone(doc, doc_data)
+        from frappe_whatsapp.utils.messaging import normalize_number
+
+        phone_number = normalize_number(phone_no or self.resolve_phone(doc, doc_data))
 
         if not phone_number:
-            # A missing phone number must NEVER block the triggering document
-            # (e.g. a Sales Invoice saving/printing for a walk-in customer with
+            # A missing or invalid/empty phone number must NEVER block the triggering
+            # document (e.g. a Sales Invoice saving/printing for a walk-in customer with
             # no mobile). WhatsApp notifications are best-effort: skip silently
             # and log, instead of frappe.throw which aborts the host transaction.
             frappe.logger("frappe_whatsapp").info(
