@@ -289,6 +289,14 @@ function check_status(frm) {
 		freeze_message: __("Checking connection status..."),
 		callback: function (r) {
 			const msg = r.message || {};
+			if (msg.missing) {
+				frappe.show_alert({
+					message: __("Instance not found on Mubtkir API. Registration cleared — click Create Instance to re-create it."),
+					indicator: "orange",
+				}, 6);
+				frm.reload_doc();
+				return;
+			}
 			const status = msg.status || "Disconnected";
 			frappe.show_alert({
 				message: __("Connection status: {0}", [status]),
@@ -328,15 +336,24 @@ function show_qr_dialog(frm) {
 	});
 
 	let poll_interval = null;
+	let qr_refresh_interval = null;
+	let poll_in_flight = false;
+	let qr_in_flight = false;
+	let dialog_closed = false;
 
 	const stop_polling = () => {
+		dialog_closed = true;
 		if (poll_interval) {
 			clearInterval(poll_interval);
 			poll_interval = null;
 		}
+		if (qr_refresh_interval) {
+			clearInterval(qr_refresh_interval);
+			qr_refresh_interval = null;
+		}
 	};
 
-	// Clean up the timer whenever the dialog is closed.
+	// Clean up timers whenever the dialog is closed.
 	dialog.onhide = stop_polling;
 
 	const set_message = (html) => {
@@ -345,7 +362,24 @@ function show_qr_dialog(frm) {
 		);
 	};
 
+	const handle_missing = () => {
+		if (dialog_closed) {
+			return;
+		}
+		stop_polling();
+		dialog.hide();
+		frappe.show_alert({
+			message: __("Instance not found on Mubtkir API. Registration cleared — click Create Instance to re-create it."),
+			indicator: "orange",
+		}, 6);
+		frm.reload_doc();
+	};
+
 	const render_qr = (data) => {
+		if (data.missing) {
+			handle_missing();
+			return;
+		}
 		if (data.status === "Connected") {
 			on_connected();
 			return;
@@ -363,7 +397,7 @@ function show_qr_dialog(frm) {
 				<img src="${img}"
 					style="width:260px; height:260px; border:3px solid #25D366; border-radius:12px; padding:5px;" />
 				<p style="margin-top:12px; color:#888; font-size:12px;">
-					${__("Waiting for the connection... this dialog will refresh automatically.")}
+					${__("Waiting for the connection... QR refreshes automatically every 30s.")}
 				</p>`);
 		} else {
 			set_message(
@@ -398,29 +432,52 @@ function show_qr_dialog(frm) {
 	};
 
 	const fetch_qr = () => {
+		if (qr_in_flight || dialog_closed) {
+			return;
+		}
+		qr_in_flight = true;
 		frappe.call({
 			method: "frappe_whatsapp.api.get_qr_code",
 			args: { instance_name: frm.doc.name },
 			callback: function (r) {
-				if (r.message) {
+				qr_in_flight = false;
+				if (!dialog_closed && r.message) {
 					render_qr(r.message);
 				}
+			},
+			error: function () {
+				qr_in_flight = false;
 			},
 		});
 	};
 
 	const poll_status = () => {
+		if (poll_in_flight || dialog_closed) {
+			return;
+		}
+		poll_in_flight = true;
 		frappe.call({
 			method: "frappe_whatsapp.api.get_instance_status",
 			args: { instance_name: frm.doc.name },
 			callback: function (r) {
+				poll_in_flight = false;
+				if (dialog_closed) {
+					return;
+				}
 				const msg = r.message || {};
+				if (msg.missing) {
+					handle_missing();
+					return;
+				}
 				const status = msg.status || "Disconnected";
 				// Update the status dot after every poll.
 				render_status_indicator(frm, status);
 				if (status === "Connected") {
 					on_connected(msg.phone_number);
 				}
+			},
+			error: function () {
+				poll_in_flight = false;
 			},
 		});
 	};
@@ -429,6 +486,7 @@ function show_qr_dialog(frm) {
 	dialog.show();
 	fetch_qr();
 
-	// Poll the connection state every 2 seconds.
+	// Refresh QR every 30s before it expires and poll connection state every 2s.
+	qr_refresh_interval = setInterval(fetch_qr, 30000);
 	poll_interval = setInterval(poll_status, 2000);
 }

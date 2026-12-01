@@ -387,10 +387,14 @@ def _fetch_remote_instance_names(base_url, api_key):
 def _clear_registration(instance_name):
 	"""Reset a local instance so it looks unregistered and can be re-created.
 
-	Clears the per-instance ``api_key`` (so ``is_registered`` returns False and
-	the form shows the "Create Instance" button again), marks it Disconnected and
-	wipes ``connected_since``.
+	Clears the per-instance ``api_key`` (including its ``__Auth`` password
+	entry so ``is_registered`` returns False and the form shows the
+	"Create Instance" button again), marks it Disconnected and wipes
+	``connected_since``.
 	"""
+	from frappe.utils.password import remove_encrypted_password
+
+	remove_encrypted_password("Whatsapp Instance", instance_name, "api_key")
 	frappe.db.set_value(
 		"Whatsapp Instance",
 		instance_name,
@@ -487,18 +491,31 @@ def check_user_instance(user):
 	return frappe.db.get_value("Whatsapp Instance", {"linked_user": user}, "name")
 
 
+def _is_instance_not_found_error(exc):
+	"""Return True when Evolution API reports HTTP 404 for a missing instance."""
+	msg = str(exc) or ""
+	return "404" in msg and ("does not exist" in msg.lower() or "not found" in msg.lower())
+
+
 @frappe.whitelist()
 def get_qr_code(instance_name):
 	"""Fetch a QR code from ``GET /instance/connect/{name}``.
 
 	Returns a dict containing (when available) ``base64``, ``code`` and the
-	current ``status``.
+	current ``status``. If the remote instance no longer exists (404), clears
+	the local registration so the form shows "Create Instance" again.
 	"""
 	doc = _get_instance(instance_name)
 	base_url, api_key = _server_credentials(doc.evolution_server)
 
 	frappe.logger().error(f"Fetching QR for instance '{instance_name}' on {base_url[:20]!r}")
-	data = _request("GET", base_url, f"/instance/connect/{instance_name}", api_key)
+	try:
+		data = _request("GET", base_url, f"/instance/connect/{instance_name}", api_key)
+	except Exception as exc:
+		if _is_instance_not_found_error(exc):
+			_clear_registration(instance_name)
+			return {"missing": True, "status": "Disconnected"}
+		raise
 
 	# When already connected the API returns the state instead of a QR payload.
 	state = (data.get("instance") or {}).get("state")
@@ -521,13 +538,22 @@ def get_instance_status(instance_name):
 	Maps the state and updates ``connection_status`` in the DB. When the
 	instance becomes Connected, the WhatsApp phone number is extracted from the
 	``ownerJid`` (falling back to /instance/fetchInstances) and stored.
+	If the remote instance no longer exists (404), clears the local
+	registration and returns ``{"missing": True, ...}``.
 
 	Returns ``{"status": <status>, "phone_number": <digits>}``.
 	"""
 	doc = _get_instance(instance_name)
 	base_url, api_key = _server_credentials(doc.evolution_server)
 
-	data = _request("GET", base_url, f"/instance/connectionState/{instance_name}", api_key)
+	try:
+		data = _request("GET", base_url, f"/instance/connectionState/{instance_name}", api_key)
+	except Exception as exc:
+		if _is_instance_not_found_error(exc):
+			_clear_registration(instance_name)
+			return {"missing": True, "status": "Disconnected", "phone_number": ""}
+		raise
+
 	state = (data.get("instance") or {}).get("state") or data.get("state")
 	status = map_state(state)
 
@@ -560,7 +586,13 @@ def disconnect_instance(instance_name):
 	doc.check_permission("write")
 	base_url, api_key = _server_credentials(doc.evolution_server)
 
-	_request("DELETE", base_url, f"/instance/logout/{instance_name}", api_key)
+	try:
+		_request("DELETE", base_url, f"/instance/logout/{instance_name}", api_key)
+	except Exception as exc:
+		if _is_instance_not_found_error(exc):
+			_clear_registration(instance_name)
+			return "Disconnected"
+		raise
 
 	return _store_status(instance_name, "Disconnected", doc)
 
